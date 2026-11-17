@@ -10297,7 +10297,7 @@
     "altType": "extra",
     "aspectRatio": 0.874,
     "characters": [
-      "Alcor"
+      "Rayan"
     ],
     "id": "55f9036617e3c50dab9f7f744038c3189a01237829c550d0a34a062b",
     "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/rayan_small_ver_vertical_painting_2.webp",
@@ -10311,5 +10311,187 @@
     "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/rayan_small_ver_vertical_painting_2.webp",
     "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/rayan_small_ver_vertical_painting_2.webp",
     "href": ""
+  },
+  {
+    "artist": "@flflzkzh",
+    "aspectRatio": 0.7486702127659575,
+    "characters": [
+      "Rayan"
+    ],
+    "href": "",
+    "id": "82d0af1e72ddd6dcfb92abbcbb99aa61117933a3a14407ed7b2a6f80",
+    "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/furryone_no_01_next_stage.webp",
+    "published": "2026-11-16",
+    "rating": "sensitive",
+    "src": "https://alcorsiteartbucket.s3.amazonaws.com/furryone_no_01_next_stage.jpg",
+    "tags": [
+      "Bodysuit",
+      "Full Body",
+      "Half Body",
+      "Vertical Painting"
+    ],
+    "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/furryone_no_01_next_stage.webp",
+    "title": "Furryone No. 01 Next Stage",
+    "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/furryone_no_01_next_stage.webp"
+  },
+  {
+    "artist": "@zerocubits0506",
+    "aspectRatio": 1.7780938833570412,
+    "characters": [
+      "Soma",
+      "Sanhuji"
+    ],
+    "href": "https://x.com/zerocubits0506/status/2122265088640037161",
+    "id": "2a77718b1f185b38884393ed2987427b9232f976469f704aa5dcb652",
+    "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/soma_sanhuji_illustration.webp",
+    "published": "2026-11-16",
+    "rating": "mainstream",
+    "src": "https://alcorsiteartbucket.s3.amazonaws.com/soma_sanhuji_illustration.webp",
+    "tags": [
+      "Illustration",
+      "Bodysuit"
+    ],
+    "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/soma_sanhuji_illustration.webp",
+    "title": "Soma & Sanhuji Illustration",
+    "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/soma_sanhuji_illustration.webp"
+  },
+  {
+    "altType": "extra",
+    "aspectRatio": 1.8,
+    "characters": [
+      "Soma"
+    ],
+    "id": "a518593a2ac15b77c4e7b89f6f4c9a851ea830f8a2b381f250ffc2db",
+    "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/soma_sanhuji_illustration_2.webp",
+    "parent": "Soma & Sanhuji Illustration",
+    "rating": "mainstream",
+    "src": "https://alcorsiteartbucket.s3.amazonaws.com/soma_sanhuji_illustration_2.png",
+    "tags": [
+      "Character Reference"
+    ],
+    "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/soma_sanhuji_illustration_2.webp",
+    "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/soma_sanhuji_illustration_2.webp",
+    "href": "https://x.com/zerocubits0506/status/2122265088640037161",
+    "complexInfo": {
+      "pageNumber": null,
+      "altNumber": null
+    }
+  },
+  {
+    "artist": "@CheezyChezu",
+    "aspectRatio": 0.8571428571428571,
+    "characters": [
+      "Alcor"
+    ],
+    "href": "https://x.com/CheezyChezu/status/2121869752628822505",
+    "id": "2da471acaa5ba671a1ace8c86f903d85af0114272fc7f665132e5922",
+    "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/cyberpunk_hero_before_and_after_battle.webp",
+    "published": "2026-11-16",
+    "rating": "sensitive",
+    "src": "https://alcorsiteartbucket.s3.amazonaws.com/cyberpunk_hero_before_and_after_battle.png",
+    "tags": [
+      "Vertical Painting",
+      "Bodysuit",
+      "Full Body"
+    ],
+    "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/cyberpunk_hero_before_and_after_battle.webp",
+    "title": "Cyberpunk Hero Before and After Battle",
+    "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/cyberpunk_hero_before_and_after_battle.webp"
+  },
+  {
+    "altType": "complex",
+    "aspectRatio": 0.8571428571428571,
+    "characters": [
+      "Alcor"
+    ],
+    "id": "2f3c2e3218ce5849f1f059ad648fb2c5f6668e2f93d99aad98352751",
+    "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/cyberpunk_hero_before_and_after_battle_1.webp",
+    "parent": "Cyberpunk Hero Before and After Battle",
+    "rating": "sensitive",
+    "src": "https://alcorsiteartbucket.s3.amazonaws.com/cyberpunk_hero_before_and_after_battle_1.png",
+    "tags": [
+      "Vertical Painting",
+      "Bodysuit",
+      "Full Body"
+    ],
+    "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/cyberpunk_hero_before_and_after_battle_1.webp",
+    "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/cyberpunk_hero_before_and_after_battle_1.webp",
+    "href": "https://x.com/CheezyChezu/status/2121869752628822505",
+    "complexInfo": {
+      "pageNumber": null,
+      "altNumber": 1
+    }
+  },
+  {
+    "altType": "complex",
+    "aspectRatio": 0.8571428571428571,
+    "characters": [
+      "Alcor"
+    ],
+    "id": "9a4754d20d482f353fd7c0765934960a956d5bd73e2c1ab5e86fc0eb",
+    "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/cyberpunk_hero_before_and_after_battle_2.webp",
+    "parent": "Cyberpunk Hero Before and After Battle",
+    "rating": "sensitive",
+    "src": "https://alcorsiteartbucket.s3.amazonaws.com/cyberpunk_hero_before_and_after_battle_2.png",
+    "tags": [
+      "Vertical Painting",
+      "Bodysuit",
+      "Full Body"
+    ],
+    "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/cyberpunk_hero_before_and_after_battle_2.webp",
+    "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/cyberpunk_hero_before_and_after_battle_2.webp",
+    "href": "https://x.com/CheezyChezu/status/2121869752628822505",
+    "complexInfo": {
+      "pageNumber": null,
+      "altNumber": 2
+    }
+  },
+  {
+    "altType": "complex",
+    "aspectRatio": 0.8571428571428571,
+    "characters": [
+      "Alcor"
+    ],
+    "id": "5d0112b4fea142a67c96fdd01276d9c009743c977279899cd69b8a3f",
+    "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/cyberpunk_hero_before_and_after_battle_3.webp",
+    "parent": "Cyberpunk Hero Before and After Battle",
+    "rating": "sensitive",
+    "src": "https://alcorsiteartbucket.s3.amazonaws.com/cyberpunk_hero_before_and_after_battle_3.png",
+    "tags": [
+      "Vertical Painting",
+      "Bodysuit",
+      "Full Body"
+    ],
+    "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/cyberpunk_hero_before_and_after_battle_3.webp",
+    "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/cyberpunk_hero_before_and_after_battle_3.webp",
+    "href": "https://x.com/CheezyChezu/status/2121869752628822505",
+    "complexInfo": {
+      "pageNumber": null,
+      "altNumber": 2
+    }
+  },
+  {
+    "altType": "complex",
+    "aspectRatio": 0.8571428571428571,
+    "characters": [
+      "Alcor"
+    ],
+    "id": "d846ed6fb165e6ecee7f2a75f5edeb7c05856671ab23f7f33562063f",
+    "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/cyberpunk_hero_before_and_after_battle_4.webp",
+    "parent": "Cyberpunk Hero Before and After Battle",
+    "rating": "sensitive",
+    "src": "https://alcorsiteartbucket.s3.amazonaws.com/cyberpunk_hero_before_and_after_battle_4.png",
+    "tags": [
+      "Vertical Painting",
+      "Bodysuit",
+      "Full Body"
+    ],
+    "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/cyberpunk_hero_before_and_after_battle_4.webp",
+    "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/cyberpunk_hero_before_and_after_battle_4.webp",
+    "href": "https://x.com/CheezyChezu/status/2121869752628822505",
+    "complexInfo": {
+      "pageNumber": null,
+      "altNumber": 4
+    }
   }
 ]

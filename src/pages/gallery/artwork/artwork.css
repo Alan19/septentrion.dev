@@ -17,9 +17,9 @@
 
 .artwork-alt {
     cursor: pointer;
+    width: 100%;
     aspect-ratio: 1;
+    height: auto;
     object-fit: cover;
     object-position: 50% 10%;
-    flex: 1;
-    height: 6rem;
 }

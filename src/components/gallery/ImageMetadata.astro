@@ -36,21 +36,28 @@ const artistUrl = !artist.includes('.') ? `https://x.com/${artist}` : `https://b
 </div>
 {!!alts.length &&
 <>
-    <h5>Alts</h5>
-
-    <div style="display: flex; flex-flow: row wrap; gap: .5rem">
-        <Image src={parentWebp}
-               alt={'parent image'}
-               onclick={`const el = document.getElementById('artwork');el.src = '${parentWebp}'`}
-               class={'artwork-alt'}
-               width={400}
-               height={800}/>
-        {alts.map(value =>
-                <Image src={value.webp}
-                       alt={value.parent + ' alt'}
-                       onclick={`const el = document.getElementById('artwork');el.src = '${value.webp}'`}
-                       class={'artwork-alt'}
-                       width={400}
-                       height={800}/>)}
+    <h5>Deliverables</h5>
+    <div style="
+    display: grid;
+    grid-gap: .5rem;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));">
+        <figure>
+            <Image src={parentWebp}
+                   alt={'parent image'}
+                   onclick={`const el = document.getElementById('artwork');el.src = '${parentWebp}'`}
+                   class={'artwork-alt'}
+                   width={400}
+                   height={800}/>
+        </figure>
+        {alts.map((value) =>
+                <figure>
+                    <Image src={value.webp}
+                           alt={value.parent + ' alt'}
+                           onclick={`const el = document.getElementById('artwork');el.src = '${value.webp}'`}
+                           class={'artwork-alt'}
+                           width={400}
+                           height={800}/>
+                </figure>
+               )}
     </div>
 </>}
