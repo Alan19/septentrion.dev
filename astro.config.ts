@@ -14,16 +14,18 @@ export default defineConfig({
         }],
     site: "https://www.septentrion.dev",
     // TODO Switch to always trailing slash later
-    trailingSlash: "never",
+    trailingSlash: "ignore",
     image: {
         objectFit: "scale-down",
-        domains: ["alcorsiteartbucket.s3.amazonaws.com"],
-
+        // domains: ["alcorsiteartbucket.s3.amazonaws.com"],
     },
     prefetch: {
         prefetchAll: true
     },
     experimental: {
         incrementalBuild: true
+    },
+    build: {
+        format: "preserve"
     }
 });

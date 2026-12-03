@@ -28,9 +28,9 @@ export async function GET(context: { site: any; }) {
     }));
     return rss({
         // `<title>` field in output xml
-        title: "Astral Wave Event Log",
+        title: "septentrion.dev",
         // `<description>` field in output xml
-        description: `A stream of artwork of Alcor's OCs and Astral Wave worldbuilding updates`,
+        description: `Art commissions, blog posts, and lore updates`,
         // Pull in your project "site" from the endpoint context
         // https://docs.astro.build/en/reference/api-reference/#site
         site: context.site,
@@ -39,5 +39,6 @@ export async function GET(context: { site: any; }) {
         items: [...artworkRSSPosts, ...blogRSSPosts],
         // (optional) inject custom xml
         customData: `<language>en-us</language>`,
-    });
+
+});
 }

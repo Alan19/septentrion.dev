@@ -3,12 +3,13 @@ import Font from "astro/components/Font.astro";
 import './theme.css'
 import icon from "../assets/icon.webp"
 import preview from '../assets/logo.png'
-const description = "Alcor's personal website for his commissioned artwork and interests"
-const SITE_TITLE = 'septentrion.dev'
 import sprite from './2.gif'
 import {destinations} from "../components/navigation/destinations.ts";
 import './layout.css'
 import {Image} from "astro:assets";
+
+const description = "Alcor's personal website for his commissioned artwork and interests"
+const SITE_TITLE = 'septentrion.dev'
 interface LayoutProps {
     leftPanelClass?: string;
     middlePanelClass?: string;
@@ -31,7 +32,7 @@ import ClientRouter from "astro/components/ClientRouter.astro";
     <meta name="viewport" content="width=device-width"/>
     <meta name="generator" content={Astro.generator}/>
     <link href="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.css" rel="stylesheet" />
-    <link rel="alternate" type="application/atom+xml" title="septentrion.dev RSS" href="/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL("rss.xml", Astro.site)}/>
     <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.js"></script>
     <script type="module" src="https://cdn.jsdelivr.net/npm/material-dynamic-colors@1.1.4/dist/cdn/material-dynamic-colors.min.js"></script>
 

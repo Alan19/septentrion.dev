@@ -32,6 +32,13 @@ body {
     border-bottom: 1px solid white;
 }
 
+@media only screen and (max-width: 600px) {
+    #main {
+        margin-left: .5rem;
+        margin-right: .5rem;
+    }
+}
+
 #side {
     position: fixed;
     right: 4rem;
