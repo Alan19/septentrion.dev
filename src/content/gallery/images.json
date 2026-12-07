@@ -9819,10 +9819,10 @@
     "characters": [
       "Alcor"
     ],
-    "href": "",
+    "href": "https://x.com/shibenkuaihuatu/status/2100835894064504937",
     "id": "fbc88c66a5d41a96042c731503780670a73da6580ace6462d9dc6a91",
     "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/layerloop.webp",
-    "published": "2026-09-10",
+    "published": "2026-09-18",
     "rating": "mainstream",
     "src": "https://alcorsiteartbucket.s3.amazonaws.com/layerloop.png",
     "tags": [
@@ -9840,10 +9840,10 @@
     "characters": [
       "Alcor"
     ],
-    "href": "",
+    "href": "https://x.com/shibenkuaihuatu/status/2100835894064504937",
     "id": "d4300a393a863f2ca9773cd98b691c823fb138c7bf0a281584c88b35",
     "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/galethorn.webp",
-    "published": "2026-09-10",
+    "published": "2026-09-18",
     "rating": "mainstream",
     "src": "https://alcorsiteartbucket.s3.amazonaws.com/galethorn.png",
     "tags": [
@@ -10685,5 +10685,24 @@
     "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/flux_destiny_advent_calendar.webp",
     "title": "Flux Destiny Advent Calendar",
     "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/flux_destiny_advent_calendar.webp"
+  },
+  {
+    "artist": "@axyusagi.bsky.social",
+    "aspectRatio": 0.8716707021791767,
+    "characters": [
+      "Alcor"
+    ],
+    "href": "",
+    "id": "76d3eaa5254d6758def470cafa3f32fd288f6e7e81adb305158418c3",
+    "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/alcor_cosplaying_as_pokemon_trainer_nate.webp",
+    "published": "2026-12-06",
+    "rating": "general",
+    "src": "https://alcorsiteartbucket.s3.amazonaws.com/alcor_cosplaying_as_pokemon_trainer_nate.png",
+    "tags": [
+      "Sketch"
+    ],
+    "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/alcor_cosplaying_as_pokemon_trainer_nate.webp",
+    "title": "Alcor Cosplaying as Pokemon Trainer Nate",
+    "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/alcor_cosplaying_as_pokemon_trainer_nate.webp"
   }
 ]
