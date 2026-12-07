@@ -10646,5 +10646,62 @@
     "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/giove_beast_form_%CE%B5_7.webp",
     "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/giove_beast_form_%CE%B5_7.webp",
     "href": "https://x.com/_if8_/status/2126925590460878960"
+  },
+  {
+    "artist": "@sumiwohakuneko",
+    "aspectRatio": 0.6571712487578668,
+    "characters": [
+      "Alcor"
+    ],
+    "href": "https://skeb.jp/@sumiwohakuneko/works/22",
+    "id": "7a78dc1f024d9f9b37a166a41116169f350201a80d7750dc680ffa06",
+    "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/perfect_fusion_symbiote_suit.webp",
+    "published": "2026-12-06",
+    "rating": "sensitive",
+    "src": "https://alcorsiteartbucket.s3.amazonaws.com/perfect_fusion_symbiote_suit.png",
+    "tags": [
+      "Full Body"
+    ],
+    "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/perfect_fusion_symbiote_suit.webp",
+    "title": "\"Perfect Fusion\" Symbiote Suit",
+    "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/perfect_fusion_symbiote_suit.webp"
+  },
+  {
+    "altType": "cropped",
+    "aspectRatio": 0.6571712487578668,
+    "characters": [
+      "Alcor"
+    ],
+    "id": "9ec1bde3a6562cc39cdfd2ea14381bc2c2e96db0a01ceb23e6391afa",
+    "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/perfect_fusion_symbiote_suit_1.webp",
+    "parent": "\"Perfect Fusion\" Symbiote Suit",
+    "rating": "sensitive",
+    "src": "https://alcorsiteartbucket.s3.amazonaws.com/perfect_fusion_symbiote_suit_1.png",
+    "tags": [
+      "Full Body"
+    ],
+    "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/perfect_fusion_symbiote_suit_1.webp",
+    "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/perfect_fusion_symbiote_suit_1.webp",
+    "href": "https://skeb.jp/@sumiwohakuneko/works/22"
+  },
+  {
+    "artist": "@fluxdestiny.bsky.social",
+    "aspectRatio": 1,
+    "characters": [
+      "Alcor"
+    ],
+    "href": "",
+    "id": "7bbab989888d6262fdbdca32ec6f9b69a00b8ec81d762ff360ea2680",
+    "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/flux_destiny_advent_calendar.webp",
+    "published": "2026-12-06",
+    "rating": "mainstream",
+    "src": "https://alcorsiteartbucket.s3.amazonaws.com/flux_destiny_advent_calendar.png",
+    "tags": [
+      "Full Body",
+      "Chibi"
+    ],
+    "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/flux_destiny_advent_calendar.webp",
+    "title": "Flux Destiny Advent Calendar",
+    "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/flux_destiny_advent_calendar.webp"
   }
 ]

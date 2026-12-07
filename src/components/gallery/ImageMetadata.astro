@@ -12,52 +12,55 @@ type Props = {
     published: string,
     alts: InferEntrySchema<"artworks">["alts"],
     parentWebp: string,
-    parentAspectRatio: number
+    parentAspectRatio: number,
+    title?: string
 }
-const {artist, rating, tags, characters, published, alts, parentWebp, parentAspectRatio} = Astro.props;
+const {artist, rating, tags, characters, published, alts, parentWebp, parentAspectRatio, title} = Astro.props;
 const artistUrl = !artist.includes('.') ? `https://x.com/${artist}` : `https://bsky.app/profile/${artist.substring(1)}`
 ---
-<div>Artist: <a class="link" href={artistUrl} target="_blank" rel="noopener noreferrer">{artist}</a></div>
-<div>Rating: {_.capitalize(rating)}</div>
-<div>Published: {published}</div>
-<h6>Characters</h6>
-<div style="margin-top: 0; display: flex; flex-wrap: wrap; gap: .5rem">
-    {characters.map(tag =>
-            <button class="chip">
-                <span>{tag}</span>
-            </button>)}
+<div class="bottom">
+    {!!alts.length &&
+            <>
+                <nav class="scroll">
+                    <figure>
+                        <Image src={parentWebp}
+                               alt={'parent image'}
+                               onclick={`const el = document.getElementById('artwork');el.src = '${parentWebp}'`}
+                               class={'artwork-alt'}
+                               width={400}
+                               height={800}/>
+                    </figure>
+                    {alts.map((value) =>
+                            <figure>
+                                <Image src={value.webp}
+                                       alt={value.parent + ' alt'}
+                                       onclick={`const el = document.getElementById('artwork');el.src = '${value.webp}'`}
+                                       class={'artwork-alt'}
+                                       width={400}
+                                       height={800}/>
+                            </figure>
+                    )}
+                </nav>
+            </>}
+    <h6 style="display: flex" class="bold">
+        {title}
+    </h6>
+    <div>Artist: <a class="link" href={artistUrl} target="_blank" rel="noopener noreferrer" data-pagefind-filter="artist">{artist}</a></div>
+    <!--<div>Rating: {_.capitalize(rating)}</div>-->
+    <div>Published: {published}</div>
+    <!--<h6>Characters</h6>-->
+    <!--<div style="margin-top: 0; display: flex; flex-wrap: wrap; gap: .5rem">-->
+    <!--    {characters.map(tag =>-->
+    <!--            <button class="chip">-->
+    <!--                <span>{tag}</span>-->
+    <!--            </button>)}-->
+    <!--</div>-->
+    <!--<h6>Tags</h6>-->
+    <!--<div style="margin-top: 0; display: flex; flex-wrap: wrap; gap: .5rem">-->
+    <!--    {tags.map(tag =>-->
+    <!--            <button class="chip">-->
+    <!--                <span>{tag}</span>-->
+    <!--            </button>)}-->
+    <!--</div>-->
+
 </div>
-<h6>Tags</h6>
-<div style="margin-top: 0; display: flex; flex-wrap: wrap; gap: .5rem">
-    {tags.map(tag =>
-            <button class="chip">
-                <span>{tag}</span>
-            </button>)}
-</div>
-{!!alts.length &&
-<>
-    <h5>Deliverables</h5>
-    <div style="
-    display: grid;
-    grid-gap: .5rem;
-  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));">
-        <figure>
-            <Image src={parentWebp}
-                   alt={'parent image'}
-                   onclick={`const el = document.getElementById('artwork');el.src = '${parentWebp}'`}
-                   class={'artwork-alt'}
-                   width={400}
-                   height={800}/>
-        </figure>
-        {alts.map((value) =>
-                <figure>
-                    <Image src={value.webp}
-                           alt={value.parent + ' alt'}
-                           onclick={`const el = document.getElementById('artwork');el.src = '${value.webp}'`}
-                           class={'artwork-alt'}
-                           width={400}
-                           height={800}/>
-                </figure>
-               )}
-    </div>
-</>}

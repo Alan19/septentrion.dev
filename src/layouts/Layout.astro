@@ -14,10 +14,11 @@ interface LayoutProps {
     leftPanelClass?: string;
     middlePanelClass?: string;
     rightPanelClass?: string;
-    title?: string
+    title?: string;
+    previewSrc?: URL;
 }
 
-const {leftPanelClass = 'l l2', middlePanelClass = 's12 l8', rightPanelClass = 'l l2', title = "septentrion.dev"}: LayoutProps = Astro.props;
+const {leftPanelClass = 'l l2', middlePanelClass = 's12 l8', rightPanelClass = 'l l2', title = "septentrion.dev", previewSrc = new URL(preview.src, Astro.url)}: LayoutProps = Astro.props;
 
 import 'material-dynamic-colors/dist/cdn/material-dynamic-colors.min'
 import ClientRouter from "astro/components/ClientRouter.astro";
@@ -46,14 +47,14 @@ import ClientRouter from "astro/components/ClientRouter.astro";
     <meta property="og:url" content={Astro.url}/>
     <meta property="og:title" content={title}/>
     <meta property="og:description" content={description}/>
-    <meta property="og:image" content={new URL(preview.src, Astro.url)}/>
+    <meta property="og:image" content={previewSrc}/>
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary"/>
     <meta property="twitter:url" content={Astro.url}/>
     <meta property="twitter:title" content={title}/>
     <meta property="twitter:description" content={description}/>
-    <meta property="twitter:image" content={new URL(preview.src, Astro.url)}/>
+    <meta property="twitter:image" content={previewSrc}/>
 
     <title>{title ?? "septentrion.dev"}</title>
 </head>
