@@ -52,7 +52,7 @@ const maxWidthAndHeight = 1300
 <DynamicGalleryBack/>
 <Layout previewSrc={new URL(thumbnailUrl)} twitterCardContent="summary_large_image" description={`${title}
 Published: ${published}
-Source: ${href}`}>
+[Source](${href})`}>
     {href ? <a target="_blank" rel="noopener noreferrer" style={{display: "contents"}} href={href}>
                 <img
                         data-pagefind-meta="image[src]"
