@@ -50,7 +50,8 @@ const maxWidthAndHeight = 1300
 // TODO Extract duplicate components into a React component to avoid component duplication
 ---
 <DynamicGalleryBack/>
-<Layout previewSrc={new URL(thumbnailUrl)}>
+<Layout previewSrc={new URL(thumbnailUrl)} twitterCardContent="summary_large_image" description={`${title}
+Published: ${published}`}>
     {href ? <a target="_blank" rel="noopener noreferrer" style={{display: "contents"}} href={href}>
                 <img
                         data-pagefind-meta="image[src]"

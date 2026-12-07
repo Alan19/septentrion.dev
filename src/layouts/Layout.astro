@@ -8,7 +8,6 @@ import {destinations} from "../components/navigation/destinations.ts";
 import './layout.css'
 import {Image} from "astro:assets";
 
-const description = "Alcor's personal website for his commissioned artwork and interests"
 const SITE_TITLE = 'septentrion.dev'
 interface LayoutProps {
     leftPanelClass?: string;
@@ -16,9 +15,11 @@ interface LayoutProps {
     rightPanelClass?: string;
     title?: string;
     previewSrc?: URL;
+    twitterCardContent?: string;
+    description?: string;
 }
 
-const {leftPanelClass = 'l l2', middlePanelClass = 's12 l8', rightPanelClass = 'l l2', title = "septentrion.dev", previewSrc = new URL(preview.src, Astro.url)}: LayoutProps = Astro.props;
+const {leftPanelClass = 'l l2', middlePanelClass = 's12 l8', rightPanelClass = 'l l2', title = "septentrion.dev", previewSrc = new URL(preview.src, Astro.url), twitterCardContent = "summary", description = "Alcor's personal website for his commissioned artwork and interests"}: LayoutProps = Astro.props;
 
 import 'material-dynamic-colors/dist/cdn/material-dynamic-colors.min'
 import ClientRouter from "astro/components/ClientRouter.astro";
@@ -37,6 +38,9 @@ import ClientRouter from "astro/components/ClientRouter.astro";
     <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.js"></script>
     <script type="module" src="https://cdn.jsdelivr.net/npm/material-dynamic-colors@1.1.4/dist/cdn/material-dynamic-colors.min.js"></script>
 
+    <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
+    <script src="/pagefind/pagefind-component-ui.js" type="module" is:inline></script>
+
     <!-- Primary Meta Tags -->
     <meta name="title" content={title}/>
     <meta name="description" content={description}/>
@@ -50,7 +54,7 @@ import ClientRouter from "astro/components/ClientRouter.astro";
     <meta property="og:image" content={previewSrc}/>
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary"/>
+    <meta property="twitter:card" content={twitterCardContent}/>
     <meta property="twitter:url" content={Astro.url}/>
     <meta property="twitter:title" content={title}/>
     <meta property="twitter:description" content={description}/>
