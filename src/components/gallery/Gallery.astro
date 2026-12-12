@@ -1,7 +1,6 @@
 ---
-import {getDisplayFunction} from "./getDisplayOrder.ts";
 import type {InferEntrySchema} from "astro:content";
-import {BASE_URL} from "../../util/consts.ts";
+import {BASE_URL, isDev} from "../../util/consts.ts";
 import {Image} from "astro:assets";
 import './skeleton.css'
 import {clsx} from "clsx";
@@ -10,6 +9,7 @@ import '../../pages/gallery/gallery.css'
 import {Rating} from "../../util/rating.ts";
 import _ from "lodash";
 import dayjs from "dayjs";
+import PagefindConfig from "astro-pagefind/components/PagefindConfig.astro";
 
 type Props = {
     images: InferEntrySchema<"artworks">[];
@@ -32,6 +32,118 @@ function getBorderForRating(rating: Rating) {
     }
 }
 ---
+
+<!--<div class="field middle-align">-->
+<!--    <nav>-->
+<!--        <h6>Monthly mode</h6>-->
+<!--        <label class="switch">-->
+<!--            <input type="checkbox" id="monthly-switch">-->
+<!--            <span></span>-->
+<!--        </label>-->
+<!--    </nav>-->
+<!--</div>-->
+<div data-pf-theme="dark">
+    <pagefind-config></pagefind-config>
+    <pagefind-input class="primary-text"></pagefind-input>
+    <pagefind-keyboard-hints class="tiny-padding"></pagefind-keyboard-hints>
+    <pagefind-summary></pagefind-summary>
+    <nav>
+        <pagefind-filter-dropdown filter="artist" label="Artist" single-select></pagefind-filter-dropdown>
+        <div>
+            <button>
+                <span>Rating</span>
+                <i>arrow_drop_down</i>
+            </button>
+            <menu class="small-width">
+                {Object.values(Rating)
+                    .filter(value => value !== Rating.Mature || value === Rating.Mature && isDev).map(value =>
+                                <li>
+                                    <a href={value}>{_.capitalize(value)}</a>
+                                </li>)}
+            </menu>
+        </div>
+        <div>
+            <button>
+                <span>Character</span>
+                <i>arrow_drop_down</i>
+            </button>
+            <menu class="small-width">
+                {['Alcor', 'Rayan', 'Giove', 'Castor', 'Soma', 'Wilton'].map(value =>
+                        <li>
+                            <a href={value}>{_.capitalize(value)}</a>
+                        </li>)}
+            </menu>
+        </div>
+        <nav class="group connected" style="flex: 1">
+            <button class="left-round small border" style="margin-left: auto" id="non-monthly-switch">
+                <i id="non-monthly-check" style="display: none">check_small</i>
+                <i>view_comfy</i>
+            </button>
+            <button class="right-round small active border" id="monthly-switch">
+                <i id="monthly-check">check_small</i>
+                <i>calendar_view_month</i>
+            </button>
+        </nav>
+    </nav>
+    <pagefind-results show-images={true} max-results={5} class="list border">
+        <!--<script type="text/pagefind-template">-->
+        <!--    <li class="my-result">-->
+        <!--        <a href="{{ url | safeUrl }}">-->
+        <!--            <article class="grid">-->
+        <!--                <img class="round s1" src="{{meta.image}}" style="width: 100%; height: 100%; object-fit: cover; object-position: top">-->
+        <!--                <div class="s10">-->
+        <!--                    <h6>{{ meta.title }}</h6>-->
+        <!--                    <p>{{excerpt}}</p>-->
+        <!--                </div>-->
+
+        <!--            </article>-->
+        <!--        </a>-->
+
+        <!--    </li>-->
+
+        <!--</script>-->
+    </pagefind-results>
+</div>
+<nav id="filters" style="display: flex; gap: 1rem; margin-top: 0">
+
+</nav>
+<div class="top-margin">
+    <div id="monthly-gallery">
+        {_.uniq(images.map(value => value.published.substring(0, 7)).sort((a, b) => b.localeCompare(a))).map(value => <h3>
+                {dayjs(value).format("MMMM YYYY")}
+                </h3>
+                        <div class="gallery-mosaic">
+                            {images.filter(value1 => {
+                                return value1.published.substring(0, 7) === value;
+                            }).map(imageEntry => <a style={{display: "contents"}} href={`${BASE_URL}/gallery/artwork/${imageEntry.id}`} class="image-link">
+                                <figure>
+                                    <Image width={1200}
+                                           height={1200 / imageEntry.aspectRatio}
+                                           format="webp"
+                                           alt={imageEntry.title}
+                                           class={clsx("border no-round gallery-img", getBorderForRating(imageEntry.rating))}
+                                           src={imageEntry.webp}
+                                           style={{viewTransitionClass: "gallery-img"}}/>
+                                </figure>
+                            </a>)}
+                        </div>
+        )}
+    </div>
+    <div class="gallery-mosaic" id="non-monthly-gallery" style="display: none">
+        {images.map(imageEntry => <a style={{display: "contents"}} href={`${BASE_URL}/gallery/artwork/${imageEntry.id}`} class="image-link">
+            <figure>
+                <Image width={1200}
+                       height={1200 / imageEntry.aspectRatio}
+                       format="webp"
+                       alt={imageEntry.title}
+                       class={clsx("border no-round gallery-img", getBorderForRating(imageEntry.rating))}
+                       src={imageEntry.thumbnailUrl}
+                       style={{viewTransitionClass: "gallery-img"}}/>
+            </figure>
+        </a>)}
+    </div>
+
+</div>
 <script is:inline data-astro-rerun>
     // noinspection ES6ConvertVarToLetConst We are using var so that the script can reinject the listener for dynamic back behavior
     var feedLinks = document.querySelectorAll('.image-link')
@@ -42,60 +154,41 @@ function getBorderForRating(rating: Rating) {
         })
     });
 
-    var element = document.querySelector('#monthly-switch');
-    console.log(element)
-    element.addEventListener('change', (event) => {
-        console.log('onchange',event.target.value )
-        if (event.target.value === 'checked') {
-            document.querySelector('#non-monthly-gallery').style.display = 'none';
-            document.querySelector('#monthly-gallery').style.display = 'block';
-        }
-        else {
-            document.querySelector('#non-monthly-gallery').style.display = 'flex';
-            document.querySelector('#monthly-gallery').style.display = 'none';
-        }
+    const element = document.querySelector('#monthly-switch');
+    const nonMonthlyGallery = document.querySelector('#non-monthly-gallery');
+    const monthlyGallery = document.querySelector('#monthly-gallery');
+
+
+    const handleMonthlyGalleryButtonClick = () => {
+        monthlyGallery.style.display = 'initial';
+        nonMonthlyGallery.style.display = 'none';
+        element2.classList.remove('active');
+        element.classList.add('active')
+        document.querySelector('#non-monthly-check').style.display = 'none';
+        document.querySelector('#monthly-check').style.display = 'flex';
+        localStorage.setItem("view-mode", "MONTHLY")
+    }
+    element.addEventListener('click', () => {
+        handleMonthlyGalleryButtonClick();
+
     })
+
+    const element2 = document.querySelector('#non-monthly-switch');
+    const handleNonMonthlyGalleryClick = () => {
+        nonMonthlyGallery.style.display = 'flex';
+        monthlyGallery.style.display = 'none';
+        element.classList.remove('active');
+        element2.classList.add('active')
+        document.querySelector('#non-monthly-check').style.display = 'flex';
+        document.querySelector('#monthly-check').style.display = 'none';
+        localStorage.setItem("view-mode", "ALL")
+    }
+    element2.addEventListener('click', () => {
+        handleNonMonthlyGalleryClick();
+    })
+
+    const viewMode = localStorage.getItem('view-mode') ?? "MONTHLY";
+    if (viewMode === "ALL") {
+        handleNonMonthlyGalleryClick();
+    }
 </script>
-<!--<div class="field middle-align">-->
-<!--    <nav>-->
-<!--        <h6>Monthly mode</h6>-->
-<!--        <label class="switch">-->
-<!--            <input type="checkbox" id="monthly-switch">-->
-<!--            <span></span>-->
-<!--        </label>-->
-<!--    </nav>-->
-<!--</div>-->
-<div id="monthly-gallery">
-    {_.uniq(images.map(value => value.published.substring(0, 7)).sort((a, b) => b.localeCompare(a))).map(value => <h3>
-            {dayjs(value).format("MMMM YYYY")}
-            </h3>
-                    <div class="gallery-mosaic">
-                        {images.filter(value1 => {
-                            return value1.published.substring(0, 7) === value;
-                        }).map(imageEntry => <a style={{display: "contents"}} href={`${BASE_URL}/gallery/artwork/${imageEntry.id}`} class="image-link">
-                            <figure>
-                                <Image width={1200}
-                                       height={1200 / imageEntry.aspectRatio}
-                                       format="webp"
-                                       alt={imageEntry.title}
-                                       class={clsx("border no-round gallery-img", getBorderForRating(imageEntry.rating))}
-                                       src={imageEntry.webp}
-                                       style={{viewTransitionClass: "gallery-img"}}/>
-                            </figure>
-                        </a>)}
-                    </div>
-    )}
-</div>
-<div class="gallery-mosaic" id="non-monthly-gallery" style="display: none">
-    {images.map(imageEntry => <a style={{display: "contents"}} href={`${BASE_URL}/gallery/artwork/${imageEntry.id}`} class="image-link">
-        <figure>
-            <Image width={1200}
-                   height={1200 / imageEntry.aspectRatio}
-                   format="webp"
-                   alt={imageEntry.title}
-                   class={clsx("border no-round gallery-img", getBorderForRating(imageEntry.rating))}
-                   src={imageEntry.thumbnailUrl}
-                   style={{viewTransitionClass: "gallery-img"}}/>
-        </figure>
-    </a>)}
-</div>

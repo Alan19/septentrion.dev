@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist && cp -r dist/pagefind public/",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -26,7 +26,7 @@
     "@types/react-dom": "^19.2.3",
     "@types/sanitize-html": "^2.16.1",
     "@uiw/react-heat-map": "^2.3.4",
-    "astro": "^7.4.4",
+    "astro": "^7.4.12",
     "beercss": "^5.0.3",
     "dayjs": "^1.11.21",
     "dotenv": "^17.4.2",
@@ -56,6 +56,7 @@
     "@types/fs-extra": "^11.0.4",
     "axios": "^1.21.0",
     "fs-extra": "^11.4.0",
+    "pagefind": "^1.6.0",
     "wrangler": "^4.111.0"
   }
 }

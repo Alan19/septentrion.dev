@@ -55,7 +55,7 @@ export function GalleryFilterContents(props: Readonly<{ artists: string[]; ratin
     function handleRatingUpdate(rating: Rating) {
         if (getCurrentCharacter() || getCurrentArtist()) {
             urlSearchParams.set('rating', rating)
-            navigate('/gallery/search?' + urlSearchParams.toString());
+            void navigate('/gallery/search?' + urlSearchParams.toString());
         } else {
             navigate('/gallery/' + rating)
         }

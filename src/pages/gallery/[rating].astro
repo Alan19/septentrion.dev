@@ -33,7 +33,7 @@ const {rating} = Astro.params;
 
 const rowHeight = 288;
 ---
-<Layout middlePanelClass="s12 l7" rightPanelClass="l l3">
+<Layout>
     <div class="container" style="width: 100%">
         <div style="display: flex">
             <h1 style="flex: 1">Gallery</h1>
@@ -41,38 +41,17 @@ const rowHeight = 288;
                 <i>filter_alt</i>
             </button>
         </div>
-        <div class="top-margin">
-            <div class="gallery-xl gallery-xxl">
-                <Gallery images={artworksForRating.map(value => value)}
-                         componentWidth={1200}
-                         targetRowHeight={rowHeight}
-                         rowHeightTolerance={.5}/>
-            </div>
-            <div class="gallery-l">
-                <Gallery images={artworksForRating.map(value => value)}
-                         componentWidth={1000}
-                         targetRowHeight={rowHeight}
-                         rowHeightTolerance={.5}/>
-            </div>
-            <div class="gallery-m">
-                <Gallery images={artworksForRating.map(value => value)}
-                         componentWidth={650}
-                         targetRowHeight={rowHeight}
-                         rowHeightTolerance={.5}/>
-            </div>
-            <div class="gallery-s">
-                <Gallery images={artworksForRating.map(value => value)}
-                         componentWidth={350}
-                         targetRowHeight={rowHeight}
-                         rowHeightTolerance={.5}/>
-            </div>
-        </div>
+            <Gallery images={artworksForRating.map(value => value)}
+                     componentWidth={1200}
+                     targetRowHeight={rowHeight}
+                     rowHeightTolerance={.5}/>
+
     </div>
-    <article class="surface-container top-margin l" slot="side" style="max-width: 400px; margin-left: auto; position: sticky; top: 3rem">
-        <GalleryFilterContents artists={artists} rating={rating} client:only="react"/>
-    </article>
-    <dialog class="right s m" style="max-width: 320px; border-top-left-radius: 2rem; border-bottom-left-radius: 2rem" id="filter-dialog" popover="auto">
-        <GalleryFilterContents client:only="react" artists={artists} rating={rating}/>
-    </dialog>
+    <!--<article class="surface-container top-margin l" slot="side" style="max-width: 400px; margin-left: auto; position: sticky; top: 3rem">-->
+    <!--    <GalleryFilterContents artists={artists} rating={rating} client:only="react"/>-->
+    <!--</article>-->
+    <!--<dialog class="right s m" style="max-width: 320px; border-top-left-radius: 2rem; border-bottom-left-radius: 2rem" id="filter-dialog" popover="auto">-->
+    <!--    <GalleryFilterContents client:only="react" artists={artists} rating={rating}/>-->
+    <!--</dialog>-->
     {isDev && <ArtUploader client:load artists={artists} characters={characters} tags={tags} type="parent"/>}
 </Layout>

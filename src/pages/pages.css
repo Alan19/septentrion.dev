@@ -13,3 +13,58 @@ h2 {
     object-position: top center;
     overflow: hidden;
 }
+
+
+:root {
+    --pf-background: var(--surface-variant) !important;
+    --pf-border: var(--surface-variant) !important;
+    --pf-border-radius: 1rem !important;
+    --pf-input-height: 56px !important;
+    /*noinspection CssUnresolvedCustomProperty*/
+    --pf-font: var(--font-body), sans-serif !important;
+    --pf-text: var(--on-surface) !important;
+    --pf-outline-width: 0px !important;
+}
+
+.pf-result-card {
+    padding: 1rem !important;
+}
+
+.pf-result {
+    /*flex: auto !important;*/
+    /*max-width: 300px !important;*/
+}
+
+.pf-results {
+    /*flex-flow: row wrap !important;*/
+}
+
+.pf-result-card {
+    border-radius: 1rem !important;
+    height: 8rem !important;
+}
+
+.pf-result-excerpt {
+    /*white-space: normal !important;*/
+    /*max-width: 100px !important;*/
+    /*height: calc(100% - 16px) !important;*/
+    /*overflow-y: hidden !important;*/
+}
+
+.pf-input {
+    padding-left: 3rem;
+    border-radius: 4rem !important;
+}
+
+.pf-input-clear {
+    margin-right: 1rem !important;
+}
+
+.pf-result-excerpt mark {
+    vertical-align: initial;
+}
+
+.pf-result-image {
+    height: 100% !important;
+    object-fit: contain !important;
+}
