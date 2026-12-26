@@ -26,7 +26,7 @@ function getPublishedDateTooltip(value: ReactCalendarHeatmapValue<string> | unde
 ---
 <Layout>
     <div class="container">
-        <h1 transition:animate="slide">Analytics</h1>
+        <h1>Analytics</h1>
         <Tooltip client:only="react" id="my-tooltip" style={{zIndex: 9999}} />
         <div style="display: flex; flex-direction: column; gap: 1rem" class="top-margin">
             {Array.from(new Set(dates.map(value => value.date.split('/')[0]))).toSorted((a, b) => b.localeCompare(a)).map(value =>

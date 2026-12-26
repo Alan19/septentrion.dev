@@ -79,3 +79,32 @@ dialog * {
     pointer-events: auto !important;
     touch-action: auto !important;
 }
+
+/*#alcor-gif {*/
+/*    @view-transition {*/
+/*        navigation: auto;*/
+/*    }*/
+/*}*/
+
+.search-bar {
+    background: var(--surface-container-high);
+    height: 3rem;
+    border-radius: 3rem;
+    display: flex;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    align-items: center;
+    flex-flow: row wrap;
+    gap: .5rem;
+}
+
+.search-bar input {
+    border: none;
+    height: 100%;
+    flex: 1;
+    appearance: none;
+    inline-size: 24rem;
+    outline: none;
+    padding-left: 2px;
+    background: transparent;
+}

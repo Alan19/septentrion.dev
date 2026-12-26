@@ -10704,5 +10704,87 @@
     "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/alcor_cosplaying_as_pokemon_trainer_nate.webp",
     "title": "Alcor Cosplaying as Pokemon Trainer Nate",
     "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/alcor_cosplaying_as_pokemon_trainer_nate.webp"
+  },
+  {
+    "artist": "@koffinkrypt.bsky.social",
+    "aspectRatio": 1.2004689331770222,
+    "characters": [
+      "Alcor",
+      "Castor"
+    ],
+    "href": "https://bsky.app/profile/faintalcor.septentrion.dev/post/3n55ka3r3522n",
+    "id": "e0eb65249421a59117f4d12df1a660d58d5b46594c2ae6f3998dc8d8",
+    "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/alcor_cyberspace_suit.webp",
+    "published": "2026-12-20",
+    "rating": "general",
+    "src": "https://alcorsiteartbucket.s3.amazonaws.com/alcor_cyberspace_suit.jpeg",
+    "tags": [
+      "Bodysuit",
+      "Character Reference",
+      "Full Body",
+      "Superhero"
+    ],
+    "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/alcor_cyberspace_suit.webp",
+    "title": "Alcor Cyberspace Suit",
+    "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/alcor_cyberspace_suit.webp"
+  },
+  {
+    "artist": "@BrananaCoffee",
+    "aspectRatio": 1.3333333333333333,
+    "characters": [
+      "Alcor",
+      "Oshawott"
+    ],
+    "href": "",
+    "id": "bef780eb358b2303724b90a7eadd38feef27a3f8bbc41737ca259730",
+    "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/surfing_with_oshawott.webp",
+    "published": "2026-12-22",
+    "rating": "mainstream",
+    "src": "https://alcorsiteartbucket.s3.amazonaws.com/surfing_with_oshawott.png",
+    "tags": [
+      "Bodysuit",
+      "Full Body"
+    ],
+    "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/surfing_with_oshawott.webp",
+    "title": "Surfing with Oshawott",
+    "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/surfing_with_oshawott.webp"
+  },
+  {
+    "artist": "@Saizkola",
+    "aspectRatio": 0.7066704675028507,
+    "characters": [
+      "Giove"
+    ],
+    "href": "",
+    "id": "c009d5305ae8303c60aa6b0f51bf9a1617b0a61f86941f265f1d3201",
+    "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/giove_full_body_furry_illustration.webp",
+    "published": "2026-12-22",
+    "rating": "general",
+    "src": "https://alcorsiteartbucket.s3.amazonaws.com/giove_full_body_furry_illustration.png",
+    "tags": [
+      "Full Body"
+    ],
+    "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/giove_full_body_furry_illustration.webp",
+    "title": "Giove Full Body Furry Illustration",
+    "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/giove_full_body_furry_illustration.webp"
+  },
+  {
+    "artist": "@Saizkola",
+    "aspectRatio": 0.7066704675028507,
+    "characters": [
+      "Alcor"
+    ],
+    "href": "",
+    "id": "58af12c304cb65d929e0b8bc3ebee1cc2a015cebeb4b66f367fe5da9",
+    "nearLossless": "https://alcorsiteartbucket.s3.amazonaws.com/near_lossless/giove_full_body_cute_boy_illustration.webp",
+    "published": "2026-12-22",
+    "rating": "sensitive",
+    "src": "https://alcorsiteartbucket.s3.amazonaws.com/giove_full_body_cute_boy_illustration.png",
+    "tags": [
+      "Full Body"
+    ],
+    "thumbnailUrl": "https://alcorsiteartbucket.s3.amazonaws.com/thumbnail/giove_full_body_cute_boy_illustration.webp",
+    "title": "Giove Full Body Cute Boy Illustration",
+    "webp": "https://alcorsiteartbucket.s3.amazonaws.com/webp/giove_full_body_cute_boy_illustration.webp"
   }
 ]
