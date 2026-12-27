@@ -4,6 +4,8 @@ import _ from "lodash";
 import './combobox.css'
 import {Rating} from "../../../util/rating.ts";
 import {isDev} from "../../../util/consts.ts";
+import {useLocalStorage} from "usehooks-ts";
+import {clsx} from "clsx";
 
 // We are doing OR within each filter category, and then AND between each filter category
 type Filter = {
@@ -15,7 +17,8 @@ type Filter = {
 }
 
 export function SearchCombobox(props: { images: InferEntrySchema<"artworks">[] }) {
-    const [input, setInput] = useState<string>();
+    const [inputText, setInputText] = useState<string>("");
+    const [viewMode, setViewMode] = useLocalStorage<"MONTHLY" | "ALL">("view-mode", "MONTHLY")
     const inputRef: Ref<HTMLInputElement> | undefined = createRef();
     // TODO Handle focus later
     const artists = _.uniq(props.images.map(value => value.artist)).sort((a, b) => a.localeCompare(b));
@@ -25,38 +28,36 @@ export function SearchCombobox(props: { images: InferEntrySchema<"artworks">[] }
     const filteredArtwork = props.images.filter(value => {
         if (!artistFilters.length) {
             return true;
-        }
-        else {
+        } else {
             return artistFilters.includes(value.artist);
         }
     })
 
     useEffect(() => {
         props.images.forEach(value => {
-            document.getElementById(value.id)?.style.setProperty("display" , "inline");
+            document.getElementById(value.id)?.style.setProperty("display", "inline");
         });
         props.images.forEach(value => {
             if (!filteredArtwork.map(value1 => value1.id).includes(value.id)) {
-                document.getElementById(value.id)?.style.setProperty("display" , "none");
+                document.getElementById(value.id)?.style.setProperty("display", "none");
             }
         })
-        if (localStorage.getItem('view-mode') === "MONTHLY") {
-            document.querySelectorAll(".monthly-gallery-header").forEach(value => value.style?.setProperty("display", "block"));
+        if (viewMode === "MONTHLY") {
+            document.querySelectorAll(".monthly-gallery-header").forEach(value => (value as HTMLElement).style?.setProperty("display", "block"));
             const monthsWithFilteredArtwork = _.uniq(filteredArtwork.map(value => value.published.substring(0, 7)));
             const allMonths = _.uniq(props.images.map(value => value.published.substring(0, 7)));
 
             allMonths.filter(value => !monthsWithFilteredArtwork.includes(value)).forEach(value => document.getElementById(value)?.style.setProperty('display', 'none'))
         }
-    }, [filteredArtwork])
+    }, [filteredArtwork, viewMode])
 
     // Clear previous filter if nothing is in the combobox
     // TODO Allow partial cancelling
     function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-        if (event.keyCode === 8 && !input) {
+        if (event.keyCode === 8 && !inputText) {
             if (activeFilter) {
                 setActiveFilter(undefined)
-            }
-            else {
+            } else {
                 setFilters(filters.slice(0, -1))
             }
         }
@@ -66,21 +67,35 @@ export function SearchCombobox(props: { images: InferEntrySchema<"artworks">[] }
         }
     }
 
-    const filteredArtists = artists.filter(value => !input || value.toLowerCase().includes(input.toLowerCase()));
+
+    function handleNonMonthlyGalleryClick() {
+        const monthHeaders = document.querySelectorAll('.monthly-gallery-header')
+        monthHeaders.forEach(value => (value as HTMLElement).style.setProperty('display', 'none'));
+        setViewMode("ALL")
+    }
+
+    function handleMonthlyGalleryClick() {
+        setViewMode("MONTHLY")
+    }
+
+
+    const filteredArtists = artists.filter(value => !inputText || value.toLowerCase().includes(inputText.toLowerCase()));
     return <>
-        <div className="search-bar" data-ui="#search-results">
+        <div className="search-bar">
             <i className="front">search</i>
-            {filters.map(value => <button className="chip">
-                <span>{value.name}: {value.value}</span>
-                {value && <i>close</i>}
-            </button>)}
-            {activeFilter && <button className="chip">
-                <span>{activeFilter}:</span>
-            </button>}
-            <input ref={inputRef} value={input} id={"combobox-input"} onKeyDown={event => handleKeyDown(event)} onChange={event => setInput(event.target.value)}/>
+            <div className={"search-container"}>
+                {filters.map((value, index) => <button className="chip" onClick={() => setFilters(filters.slice(0, index).concat(filters.slice(index + 1)))}>
+                    <span>{value.name}: {value.value}</span>
+                    {value && <i>close</i>}
+                </button>)}
+                {activeFilter && <button className="chip">
+                    <span>{activeFilter}:</span>
+                </button>}
+                <input ref={inputRef} value={inputText} id={"combobox-input"} onKeyDown={event => handleKeyDown(event)} onChange={event => setInputText(event.target.value)}/>
+            </div>
         </div>
         <div className={"surface-container-high small-round"} id={"search-results"} style={{marginTop: '.25rem', maxHeight: '12rem', overflowY: 'scroll'}}>
-            {!activeFilter && !input && <>
+            {!activeFilter && !inputText && <>
                 <div><small className={"left-padding top-padding bold"}>Filters</small></div>
                 <ul className="list">
                     <li>
@@ -97,19 +112,61 @@ export function SearchCombobox(props: { images: InferEntrySchema<"artworks">[] }
                     </li>
                 </ul>
             </>}
-            {(activeFilter === "artist" || input) && filteredArtists.length > 0 && <>
+            {(activeFilter === "artist" || inputText) && filteredArtists.length > 0 && <>
                 <small className={"left-padding top-padding bold"}>Artists</small>
                 <ul className="list">
-                    {filteredArtists.map(artist => <li><label className="radio" style={{width: "100%"}}>
-                        <input type="radio" name={"artist_radio"} checked={filters.find(filter => filter.name === "artist")?.value === artist} onChange={() => {
+                    {filteredArtists.map(artist => <li>
+                        <button className={"transparent max left-align"} onClick={() => {
                             setFilters(filters.concat({name: "artist", value: artist}))
                             setActiveFilter(undefined)
-                            setInput(undefined)
-                        }}/>
-                        <span>{artist}</span>
-                    </label></li>)}
+                            setInputText("")
+                            inputRef.current?.focus();
+                        }}>
+                            <i>palette</i>
+                            <div className="max">
+                                {artist}
+                            </div>
+                        </button>
+                    </li>)}
                 </ul>
             </>}
         </div>
+        <nav id="filters" className="top-margin" style={{display: "flex", gap: "1rem", marginTop: 0}}>
+            <div>
+                <button>
+                    <span>Rating</span>
+                    <i>arrow_drop_down</i>
+                </button>
+                <menu className="small-width">
+                    {Object.values(Rating)
+                        .filter(value => value !== Rating.Mature || value === Rating.Mature && isDev).map(value =>
+                            <li>
+                                <a href={value}>{_.capitalize(value)}</a>
+                            </li>)}
+                </menu>
+            </div>
+            {/*<div>*/}
+            {/*    <button>*/}
+            {/*        <span>Character</span>*/}
+            {/*        <i>arrow_drop_down</i>*/}
+            {/*    </button>*/}
+            {/*    <menu className="small-width">*/}
+            {/*        {['Alcor', 'Rayan', 'Giove', 'Castor', 'Soma', 'Wilton'].map(value =>*/}
+            {/*            <li>*/}
+            {/*                <a href={value}>{_.capitalize(value)}</a>*/}
+            {/*            </li>)}*/}
+            {/*    </menu>*/}
+            {/*</div>*/}
+            <nav className="group connected" style={{flex: 1}}>
+                <button className={clsx("left-round small border", (viewMode === "ALL") && "active")} style={{marginLeft: "auto"}} id="non-monthly-switch" onClick={() => handleNonMonthlyGalleryClick()}>
+                    <i id="non-monthly-check" style={{display: viewMode === "MONTHLY" ? "none" : "flex"}}>check_small</i>
+                    <i>view_comfy</i>
+                </button>
+                <button className={clsx("right-round small border", (viewMode === "MONTHLY") && "active")} id="monthly-switch" onClick={() => handleMonthlyGalleryClick()}>
+                    <i id="monthly-check" style={{display: viewMode === "MONTHLY" ? "flex" : "none"}}>check_small</i>
+                    <i>calendar_view_month</i>
+                </button>
+            </nav>
+        </nav>
     </>
 }

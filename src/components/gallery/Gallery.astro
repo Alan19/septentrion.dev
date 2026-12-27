@@ -34,44 +34,6 @@ function getBorderForRating(rating: Rating) {
 ---
 
 <SearchCombobox images={images} client:load/>
-<nav id="filters" class="top-margin" style="display: flex; gap: 1rem; margin-top: 0">
-    <div>
-        <button>
-            <span>Rating</span>
-            <i>arrow_drop_down</i>
-        </button>
-        <menu class="small-width">
-            {Object.values(Rating)
-                .filter(value => value !== Rating.Mature || value === Rating.Mature && isDev).map(value =>
-                            <li>
-                                <a href={value}>{_.capitalize(value)}</a>
-                            </li>)}
-        </menu>
-    </div>
-    <div>
-        <button>
-            <span>Character</span>
-            <i>arrow_drop_down</i>
-        </button>
-        <menu class="small-width">
-            {['Alcor', 'Rayan', 'Giove', 'Castor', 'Soma', 'Wilton'].map(value =>
-                    <li>
-                        <a href={value}>{_.capitalize(value)}</a>
-                    </li>)}
-        </menu>
-    </div>
-    <nav class="group connected" style="flex: 1">
-        <button class="left-round small border" style="margin-left: auto" id="non-monthly-switch">
-            <i id="non-monthly-check" style="display: none">check_small</i>
-            <i>view_comfy</i>
-        </button>
-        <button class="right-round small active border" id="monthly-switch">
-            <i id="monthly-check">check_small</i>
-            <i>calendar_view_month</i>
-        </button>
-    </nav>
-
-</nav>
 <div class="top-margin">
     <div class="gallery-mosaic">
         {_.uniq(images.map(value => value.published.substring(0, 7)).sort((a, b) => b.localeCompare(a))).map(value =>
@@ -103,39 +65,4 @@ function getBorderForRating(rating: Rating) {
             localStorage.setItem('cameFromGallery', 'true')
         })
     });
-
-    const element = document.querySelector('#monthly-switch');
-    const monthHeaders = document.querySelectorAll('.monthly-gallery-header')
-
-
-    const handleMonthlyGalleryButtonClick = () => {
-        monthHeaders.forEach(value => value.style.display = 'initial');
-        element2.classList.remove('active');
-        element.classList.add('active')
-        document.querySelector('#non-monthly-check').style.display = 'none';
-        document.querySelector('#monthly-check').style.display = 'flex';
-        localStorage.setItem("view-mode", "MONTHLY")
-    }
-    element.addEventListener('click', () => {
-        handleMonthlyGalleryButtonClick();
-
-    })
-
-    const element2 = document.querySelector('#non-monthly-switch');
-    const handleNonMonthlyGalleryClick = () => {
-        monthHeaders.forEach(value => value.style.display = 'none');
-        element.classList.remove('active');
-        element2.classList.add('active')
-        document.querySelector('#non-monthly-check').style.display = 'flex';
-        document.querySelector('#monthly-check').style.display = 'none';
-        localStorage.setItem("view-mode", "ALL")
-    }
-    element2.addEventListener('click', () => {
-        handleNonMonthlyGalleryClick();
-    })
-
-    const viewMode = localStorage.getItem('view-mode') ?? "MONTHLY";
-    if (viewMode === "ALL") {
-        handleNonMonthlyGalleryClick();
-    }
 </script>
