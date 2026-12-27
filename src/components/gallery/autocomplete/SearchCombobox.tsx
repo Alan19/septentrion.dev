@@ -3,9 +3,7 @@ import {createRef, type Ref, useEffect, useState} from "react";
 import _ from "lodash";
 import './combobox.css'
 import {Rating} from "../../../util/rating.ts";
-import {isDev} from "../../../util/consts.ts";
 import {useLocalStorage} from "usehooks-ts";
-import {clsx} from "clsx";
 
 // We are doing OR within each filter category, and then AND between each filter category
 type Filter = {
@@ -138,42 +136,42 @@ export function SearchCombobox(props: Readonly<{ images: InferEntrySchema<"artwo
                 </ul>
             </>}
         </div>
-        <nav id="filters" className="top-margin" style={{display: "flex", gap: "1rem", marginTop: 0}}>
-            <div>
-                <button>
-                    <span>Rating</span>
-                    <i>arrow_drop_down</i>
-                </button>
-                <menu className="small-width">
-                    {Object.values(Rating)
-                        .filter(value => value !== Rating.Mature || value === Rating.Mature && isDev).map(value =>
-                            <li>
-                                <a href={value}>{_.capitalize(value)}</a>
-                            </li>)}
-                </menu>
-            </div>
-            {/*<div>*/}
-            {/*    <button>*/}
-            {/*        <span>Character</span>*/}
-            {/*        <i>arrow_drop_down</i>*/}
-            {/*    </button>*/}
-            {/*    <menu className="small-width">*/}
-            {/*        {['Alcor', 'Rayan', 'Giove', 'Castor', 'Soma', 'Wilton'].map(value =>*/}
-            {/*            <li>*/}
-            {/*                <a href={value}>{_.capitalize(value)}</a>*/}
-            {/*            </li>)}*/}
-            {/*    </menu>*/}
-            {/*</div>*/}
-            <nav className="group connected" style={{flex: 1}}>
-                <button className={clsx("left-round small border", (viewMode === "ALL") && "active")} style={{marginLeft: "auto"}} id="non-monthly-switch" onClick={() => handleNonMonthlyGalleryClick()}>
-                    <i id="non-monthly-check" style={{display: viewMode === "MONTHLY" ? "none" : "flex"}}>check_small</i>
-                    <i>view_comfy</i>
-                </button>
-                <button className={clsx("right-round small border", (viewMode === "MONTHLY") && "active")} id="monthly-switch" onClick={() => handleMonthlyGalleryClick()}>
-                    <i id="monthly-check" style={{display: viewMode === "MONTHLY" ? "flex" : "none"}}>check_small</i>
-                    <i>calendar_view_month</i>
-                </button>
-            </nav>
-        </nav>
+        {/*<nav id="filters" className="top-margin" style={{display: "flex", gap: "1rem", marginTop: 0}}>*/}
+        {/*    <div>*/}
+        {/*        <button>*/}
+        {/*            <span>Rating</span>*/}
+        {/*            <i>arrow_drop_down</i>*/}
+        {/*        </button>*/}
+        {/*        <menu className="small-width">*/}
+        {/*            {Object.values(Rating)*/}
+        {/*                .filter(value => value !== Rating.Mature || value === Rating.Mature && isDev).map(value =>*/}
+        {/*                    <li>*/}
+        {/*                        <a href={value}>{_.capitalize(value)}</a>*/}
+        {/*                    </li>)}*/}
+        {/*        </menu>*/}
+        {/*    </div>*/}
+        {/*    <div>*/}
+        {/*        <button>*/}
+        {/*            <span>Character</span>*/}
+        {/*            <i>arrow_drop_down</i>*/}
+        {/*        </button>*/}
+        {/*        <menu className="small-width">*/}
+        {/*            {['Alcor', 'Rayan', 'Giove', 'Castor', 'Soma', 'Wilton'].map(value =>*/}
+        {/*                <li>*/}
+        {/*                    <a href={value}>{_.capitalize(value)}</a>*/}
+        {/*                </li>)}*/}
+        {/*        </menu>*/}
+        {/*    </div>*/}
+        {/*    <nav className="group connected" style={{flex: 1}}>*/}
+        {/*        <button className={clsx("left-round small border", (viewMode === "ALL") && "active")} style={{marginLeft: "auto"}} id="non-monthly-switch" onClick={() => handleNonMonthlyGalleryClick()}>*/}
+        {/*            <i id="non-monthly-check" style={{display: viewMode === "MONTHLY" ? "none" : "flex"}}>check_small</i>*/}
+        {/*            <i>view_comfy</i>*/}
+        {/*        </button>*/}
+        {/*        <button className={clsx("right-round small border", (viewMode === "MONTHLY") && "active")} id="monthly-switch" onClick={() => handleMonthlyGalleryClick()}>*/}
+        {/*            <i id="monthly-check" style={{display: viewMode === "MONTHLY" ? "flex" : "none"}}>check_small</i>*/}
+        {/*            <i>calendar_view_month</i>*/}
+        {/*        </button>*/}
+        {/*    </nav>*/}
+        {/*</nav>*/}
     </>
 }

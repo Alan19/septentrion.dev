@@ -9,7 +9,8 @@ import '../../pages/gallery/gallery.css'
 import {Rating} from "../../util/rating.ts";
 import _ from "lodash";
 import dayjs from "dayjs";
-import {SearchCombobox} from "./autocomplete/SearchCombobox";
+import ViewModeToggle from "./autocomplete/ViewModeToggle.astro";
+import { SearchCombobox } from "./autocomplete/SearchCombobox";
 
 type Props = {
     images: InferEntrySchema<"artworks">[];
@@ -32,10 +33,12 @@ function getBorderForRating(rating: Rating) {
     }
 }
 ---
+<SearchCombobox images={images} client:load>
 
-<SearchCombobox images={images} client:load/>
+</SearchCombobox>
+<ViewModeToggle />
 <div class="top-margin">
-    <div class="gallery-mosaic">
+    <div class="gallery-mosaic" id="gallery">
         {_.uniq(images.map(value => value.published.substring(0, 7)).sort((a, b) => b.localeCompare(a))).map(value =>
                 <h3 style="width: 100%" class="monthly-gallery-header" id={dayjs(value).format("YYYY-MM")}>{dayjs(value).format("MMMM YYYY")}</h3>
                 <>

@@ -80,12 +80,6 @@ dialog * {
     touch-action: auto !important;
 }
 
-/*#alcor-gif {*/
-/*    @view-transition {*/
-/*        navigation: auto;*/
-/*    }*/
-/*}*/
-
 .search-bar {
     background: var(--surface-container-high);
     min-height: 3rem;
