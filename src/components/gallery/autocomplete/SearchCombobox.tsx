@@ -16,7 +16,8 @@ type Filter = {
     value: Rating
 }
 
-export function SearchCombobox(props: { images: InferEntrySchema<"artworks">[] }) {
+
+export function SearchCombobox(props: Readonly<{ images: InferEntrySchema<"artworks">[] }>) {
     const [inputText, setInputText] = useState<string>("");
     const [viewMode, setViewMode] = useLocalStorage<"MONTHLY" | "ALL">("view-mode", "MONTHLY")
     const inputRef: Ref<HTMLInputElement> | undefined = createRef();
@@ -33,7 +34,7 @@ export function SearchCombobox(props: { images: InferEntrySchema<"artworks">[] }
         }
     })
 
-    useEffect(() => {
+    function applyImageFilters() {
         props.images.forEach(value => {
             document.getElementById(value.id)?.style.setProperty("display", "inline");
         });
@@ -42,13 +43,21 @@ export function SearchCombobox(props: { images: InferEntrySchema<"artworks">[] }
                 document.getElementById(value.id)?.style.setProperty("display", "none");
             }
         })
+
         if (viewMode === "MONTHLY") {
             document.querySelectorAll(".monthly-gallery-header").forEach(value => (value as HTMLElement).style?.setProperty("display", "block"));
             const monthsWithFilteredArtwork = _.uniq(filteredArtwork.map(value => value.published.substring(0, 7)));
             const allMonths = _.uniq(props.images.map(value => value.published.substring(0, 7)));
 
             allMonths.filter(value => !monthsWithFilteredArtwork.includes(value)).forEach(value => document.getElementById(value)?.style.setProperty('display', 'none'))
+        } else {
+            const monthHeaders = document.querySelectorAll('.monthly-gallery-header')
+            monthHeaders.forEach(value => (value as HTMLElement).style.setProperty('display', 'none'));
         }
+    }
+
+    useEffect(() => {
+        applyImageFilters();
     }, [filteredArtwork, viewMode])
 
     // Clear previous filter if nothing is in the combobox
@@ -67,10 +76,8 @@ export function SearchCombobox(props: { images: InferEntrySchema<"artworks">[] }
         }
     }
 
-
     function handleNonMonthlyGalleryClick() {
-        const monthHeaders = document.querySelectorAll('.monthly-gallery-header')
-        monthHeaders.forEach(value => (value as HTMLElement).style.setProperty('display', 'none'));
+        console.log("Non-monthly clicked")
         setViewMode("ALL")
     }
 
@@ -79,9 +86,9 @@ export function SearchCombobox(props: { images: InferEntrySchema<"artworks">[] }
     }
 
 
-    const filteredArtists = artists.filter(value => !inputText || value.toLowerCase().includes(inputText.toLowerCase()));
+    const filteredArtists = artists.filter(value => value.toLowerCase().includes(inputText.toLowerCase()) && !artistFilters.includes(value));
     return <>
-        <div className="search-bar">
+        <div className="search-bar round">
             <i className="front">search</i>
             <div className={"search-container"}>
                 {filters.map((value, index) => <button className="chip" onClick={() => setFilters(filters.slice(0, index).concat(filters.slice(index + 1)))}>
@@ -115,7 +122,7 @@ export function SearchCombobox(props: { images: InferEntrySchema<"artworks">[] }
             {(activeFilter === "artist" || inputText) && filteredArtists.length > 0 && <>
                 <small className={"left-padding top-padding bold"}>Artists</small>
                 <ul className="list">
-                    {filteredArtists.map(artist => <li>
+                    {filteredArtists.map((artist, index) => <li>
                         <button className={"transparent max left-align"} onClick={() => {
                             setFilters(filters.concat({name: "artist", value: artist}))
                             setActiveFilter(undefined)
