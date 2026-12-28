@@ -54,24 +54,20 @@ const maxWidthAndHeight = 1300
 Published: ${published}
 Source: ${href}`}>
     {href ? <a target="_blank" rel="noopener noreferrer" style={{display: "contents"}} href={href}>
-                <img
-                        data-pagefind-meta="image[src]"
-                        id="artwork"
-                        alt={title}
-                        class={clsx("artwork")}
-                        src={webp}
-                        loading={'eager'}
-                        style={{viewTransitionClass: "gallery-img", flex: 1}}/>
+                <img id="artwork"
+                     alt={title}
+                     class={clsx("artwork")}
+                     src={webp}
+                     loading={'eager'}
+                     style={{viewTransitionClass: "gallery-img", flex: 1}}/>
             </a> :
-            <img
-                    data-pagefind-meta="image[src]"
-                    id="artwork"
-                    alt={title}
-                    class={clsx("artwork")}
-                    src={webp}
-                    loading={'eager'}
-                    transition:name={`img-${id}`}
-                    style={{viewTransitionClass: "gallery-img", flex: 1}}/>}
+            <img id="artwork"
+                 alt={title}
+                 class={clsx("artwork")}
+                 src={webp}
+                 loading={'eager'}
+                 transition:name={`img-${id}`}
+                 style={{viewTransitionClass: "gallery-img", flex: 1}}/>}
 
     <div id="image-metadata">
         <ImageMetadata title={title}
@@ -84,18 +80,20 @@ Source: ${href}`}>
                        parentWebp={webp}
                        parentAspectRatio={aspectRatio}/>
     </div>
-    {isDev && <ArtUploader client:load characters={allCharacters} tags={allTags} type="alt" parent={{webp,
-        title,
-        href,
-        aspectRatio,
-        tags,
-        artist,
-        characters,
-        rating,
-        published,
-        id,
-        src,
-        thumbnailUrl,
-        nearLossless
-    }} isParentHidden={!!hiddenImages.find(entry => isImageInformation(entry) && entry.title === title)}/>}
+    {isDev &&
+            <ArtUploader client:load characters={allCharacters} tags={allTags} type="alt" parent={{
+                webp,
+                title,
+                href,
+                aspectRatio,
+                tags,
+                artist,
+                characters,
+                rating,
+                published,
+                id,
+                src,
+                thumbnailUrl,
+                nearLossless
+            }} isParentHidden={!!hiddenImages.find(entry => isImageInformation(entry) && entry.title === title)}/>}
 </Layout>

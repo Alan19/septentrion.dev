@@ -1,0 +1,3 @@
+.search-bar:focus-within + #search-results, #search-results:hover, #search-results:focus-within {
+    display: block !important;
+}

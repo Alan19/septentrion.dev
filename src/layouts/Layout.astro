@@ -59,14 +59,14 @@ import 'material-dynamic-colors/dist/cdn/material-dynamic-colors.min'
 </head>
 <body class={"auto"}>
 <!--TODO Make header and footer fixed and put the rest of the links on the bottom on mobile-->
-<nav class="space border round left-padding right-padding" id="navigation-bar" style="width: fit-content; margin: auto;top: 1rem; z-index: 2; max-width: calc(100vw - 96px); overflow-x: scroll">
+<nav class="space border round left-padding right-padding" id="navigation-bar" style="width: fit-content; margin: auto;top: 1rem; z-index: 2; max-width: calc(100vw - 96px); overflow-x: scroll; view-transition-name: header">
     {destinations.slice(0).map((value, index) => <a href={`/${value.path}`}>
         <button class="transparent circle large">
             <i class="large">{value.icon}</i>
         </button>
     </a>)}
 </nav>
-<div id="main" class="grid" transition:animate="none">
+<div id="main" class="grid">
     <div class={leftPanelClass}>
         <Image alt="a gif of Alcor" src={sprite} style="width: min(100%, 12rem); height: auto; position:sticky; top: 1rem; view-transition-name: alcor-gif" id={"alcor-gif"} />
         <a href="/" style="display: contents">

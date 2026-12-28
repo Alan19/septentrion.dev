@@ -42,10 +42,10 @@ const artistUrl = !artist.includes('.') ? `https://x.com/${artist}` : `https://b
                     )}
                 </nav>
             </>}
-    <h6 style="display: flex" class="bold" data-pagefind-meta="title">
+    <h6 style="display: flex" class="bold">
         {title}
     </h6>
-    <div>Artist: <a class="link" href={artistUrl} target="_blank" rel="noopener noreferrer" data-pagefind-filter="artist">{artist}</a></div>
+    <div>Artist: <a class="link" href={artistUrl} target="_blank" rel="noopener noreferrer">{artist}</a></div>
     <!--<div>Rating: {_.capitalize(rating)}</div>-->
     <div>Published: {published}</div>
     <!--<h6>Characters</h6>-->
