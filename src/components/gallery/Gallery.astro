@@ -32,7 +32,13 @@ function getBorderForRating(rating: Rating) {
     }
 }
 ---
-<GalleryFilters images={images} client:load suppressHydrationWarning={true} />
+<GalleryFilters images={images} client:only="react" suppressHydrationWarning={true}>
+    <style>
+        #gallery {
+            visibility: hidden;
+        }
+    </style>
+</GalleryFilters>
 <div class="top-margin">
     <div class="gallery-mosaic" id="gallery">
         {_.uniq(images.map(value => value.published.substring(0, 7)).sort((a, b) => b.localeCompare(a))).map(value =>

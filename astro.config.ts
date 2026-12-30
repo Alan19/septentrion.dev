@@ -20,7 +20,8 @@ export default defineConfig({
         // domains: ["alcorsiteartbucket.s3.amazonaws.com"],
     },
     prefetch: {
-        prefetchAll: true
+        prefetchAll: true,
+        defaultStrategy: "viewport"
     },
     experimental: {
         incrementalBuild: true

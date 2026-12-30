@@ -57,14 +57,14 @@ Source: ${href}`}>
                 <img id="artwork"
                      alt={title}
                      class={clsx("artwork")}
-                     src={webp}
+                     src={thumbnailUrl}
                      loading={'eager'}
                      style={{viewTransitionClass: "gallery-img", flex: 1}}/>
             </a> :
             <img id="artwork"
                  alt={title}
                  class={clsx("artwork")}
-                 src={webp}
+                 src={thumbnailUrl}
                  loading={'eager'}
                  transition:name={`img-${id}`}
                  style={{viewTransitionClass: "gallery-img", flex: 1}}/>}

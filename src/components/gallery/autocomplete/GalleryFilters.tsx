@@ -56,6 +56,8 @@ export function GalleryFilters(props: Readonly<{ images: InferEntrySchema<"artwo
             const monthHeaders = document.querySelectorAll('.monthly-gallery-header')
             monthHeaders.forEach(value => (value as HTMLElement).style.setProperty('display', 'none'));
         }
+        document.getElementById("gallery")?.style.setProperty("visibility", "visible");
+        document.getElementById("gallery")?.classList.add('fade');
     }
 
     useEffect(() => {
@@ -79,7 +81,7 @@ export function GalleryFilters(props: Readonly<{ images: InferEntrySchema<"artwo
     }
 
     const filteredArtists = artists.filter(value => value.toLowerCase().includes(inputText.toLowerCase()) && !artistFilters.includes(value));
-    return <>
+    return <div className={"fade"}>
         <div className="search-bar round">
             <i className="front">search</i>
             <div className={"search-container"} style={{flex: 1}}>
@@ -176,5 +178,5 @@ export function GalleryFilters(props: Readonly<{ images: InferEntrySchema<"artwo
                 </button>
             </nav>
         </nav>
-    </>
+    </div>
 }
